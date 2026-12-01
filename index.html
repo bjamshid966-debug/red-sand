@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qizilqum — ikki daryo orasidagi choʻl</title>
+<meta name="description" content="Qizilqum choʻli: kun soati, fasllar, jonzotlar va safar soʻrovi.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <a class="logo" href="#">Qizilqum</a>
+  <nav>
+    <a href="#chol">Choʻl</a>
+    <a href="#fasllar">Fasllar</a>
+    <a href="#jonzotlar">Jonzotlar</a>
+    <a href="#safar">Safar</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <canvas id="sky" aria-label="Qizilqum manzarasi: qumtepalar, quyosh va yulduzlar"></canvas>
+  <div class="hero-c">
+    <h1>Qizilqum</h1>
+    <p>Amudaryo va Sirdaryo oraligʻidagi qizil qumlar. Soat surgichini suring — bir kunda choʻlning toʻrt yuzini koʻring.</p>
+  </div>
+  <div class="panel">
+    <div class="row">
+      <span id="clock">17:30</span>
+      <span id="phase">Shom</span>
+      <span class="t"><b id="temp">34</b>°C</span>
+    </div>
+    <label class="sr" for="time">Kun soati</label>
+    <input id="time" type="range" min="0" max="24" step="0.05" value="17.5">
+    <div class="row sm"><span>Iyul kuni harorati</span><button id="auto" type="button">Avtomatik aylantirish</button></div>
+  </div>
+</section>
+
+<main>
+<section id="chol" class="wrap two">
+  <div>
+    <h2>Qizil qumlar dengizi</h2>
+    <p>Qizilqum — Markaziy Osiyodagi eng katta qumli choʻllardan biri. Maydoni taxminan 300 000 km² boʻlib, Oʻzbekiston, Qozogʻiston va Turkmaniston hududlariga tarqalgan. Qum qizgʻish tusda koʻrinadi, shuning uchun uni Qizilqum deyishgan.</p>
+    <p>Bu yerda koʻchib yuruvchi barxan qumtepalari, qadimgi quruq oʻzanlar, saksovul toʻqaylari va karvon yoʻllarining izlari uchraydi. Choʻl jim koʻrinadi, lekin har fasl oʻz hayotini olib keladi.</p>
+  </div>
+  <dl class="stats">
+    <div><dt>Choʻl maydoni</dt><dd><span data-to="300000" data-suf=" km²">0</span></dd></div>
+    <div><dt>Yoz kunduzi</dt><dd><span data-to="45" data-pre="+" data-suf="°C">0</span></dd></div>
+    <div><dt>Qish tunida</dt><dd><span data-to="20" data-pre="−" data-suf="°C">0</span></dd></div>
+    <div><dt>Chegaradosh daryolar</dt><dd><span data-to="2">0</span></dd></div>
+  </dl>
+</section>
+
+<section id="fasllar" class="wrap">
+  <h2>Yil fasllari</h2>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="season" id="season" role="tabpanel" aria-live="polite">
+    <h3 id="sName"></h3>
+    <p class="when" id="sWhen"></p>
+    <p id="sText"></p>
+    <div class="bar" aria-hidden="true"><i id="sBar"></i></div>
+    <p class="range" id="sRange"></p>
+  </div>
+</section>
+
+<section id="jonzotlar" class="wrap">
+  <h2>Qum ustidagi hayot</h2>
+  <div class="tools">
+    <div class="chips" id="chips">
+      <button class="on" data-k="all" type="button">Hammasi</button>
+      <button data-k="hayvon" type="button">Hayvonlar</button>
+      <button data-k="osimlik" type="button">Oʻsimliklar</button>
+    </div>
+    <input id="q" type="search" placeholder="Nomi boʻyicha qidirish" aria-label="Nomi boʻyicha qidirish">
+  </div>
+  <div class="grid" id="grid">
+    <article class="card" data-k="hayvon"><div class="sw" style="--a:#c9a46b;--b:#b88c55"></div><h3>Jayron</h3><i>Gazella subgutturosa</i><p>Qumli choʻllarda yashaydigan nozik tuyoqli. Suv izlab uzoq masofalarga koʻchadi.</p></article>
+    <article class="card" data-k="hayvon"><div class="sw" style="--a:#d8c39a;--b:#c4aa7a"></div><h3>Barxan mushugi</h3><i>Felis margarita</i><p>Oyoq tagidagi qalin moʻyna uni qizigan qumdan asraydi. Tunda ov qiladi.</p></article>
+    <article class="card" data-k="hayvon"><div class="sw" style="--a:#8a7a55;--b:#6f6243"></div><h3>Dasht toshbaqasi</h3><i>Testudo horsfieldii</i><p>Bahorda faol, jazirama oylarda yer ostiga kirib uyquga ketadi.</p></article>
+    <article class="card" data-k="osimlik"><div class="sw" style="--a:#8aa37a;--b:#6e8860"></div><h3>Qora saksovul</h3><i>Haloxylon aphyllum</i><p>Chuqur ildizlari yer osti suviga yetadi va qumni mustahkamlaydi.</p></article>
+    <article class="card" data-k="osimlik"><div class="sw" style="--a:#b4546a;--b:#8f3f52"></div><h3>Qandim</h3><i>Calligonum</i><p>Qumtepalarni ushlab turuvchi buta. Yozda qizil mevalari koʻzga tashlanadi.</p></article>
+    <article class="card" data-k="osimlik"><div class="sw" style="--a:#9db38c;--b:#7d9470"></div><h3>Qirqboʻgʻim</h3><i>Ephedra</i><p>Bargsiz, boʻgʻimli novdalari bilan qum yonbagʻirlarida oʻsadi.</p></article>
+  </div>
+  <p class="empty" id="empty" hidden>Hech narsa topilmadi. Boshqa nom yozing yoki “Hammasi”ni tanlang.</p>
+</section>
+
+<section id="safar" class="wrap two">
+  <div>
+    <h2>Safar soʻrovi</h2>
+    <p>Choʻlga qaysi faslda borishni xohlaysiz? Maʼlumotlaringizni qoldiring, biz moslashtirilgan marshrutni tayyorlaymiz.</p>
+  </div>
+  <form id="form" novalidate>
+    <label>Ism<input name="n" autocomplete="name"><small></small></label>
+    <label>Telefon yoki email<input name="c" autocomplete="email"><small></small></label>
+    <label>Fasl<select name="s"><option value="">Tanlang</option><option>Bahor</option><option>Yoz</option><option>Kuz</option><option>Qish</option></select><small></small></label>
+    <label>Xabar<textarea name="m" rows="3"></textarea></label>
+    <button type="submit">Soʻrov yuborish</button>
+    <p class="ok" id="ok" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer>Qizilqum — namunaviy sayt. Barcha maʼlumotlar umumiy tavsif uchun.</footer>
+<script src="script.js"></script>
+</body>
+</html>
